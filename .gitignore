@@ -1,0 +1,36 @@
+# ===== 敏感配置：真实 WiFi 密码 / 华为云设备密钥，绝不上传 =====
+car_trunk_config.h
+
+# ===== 编译产物 =====
+build/
+out/
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.exe
+*.elf
+*.bin
+*.hex
+*.map
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+
+# ===== IDE / 编辑器 =====
+.vscode/
+.idea/
+*.swp
+*~
+.vs/
+
+# ===== 系统与日志文件 =====
+.DS_Store
+Thumbs.db
+*.log
+
+# ===== 本地临时文件 =====
+*.tmp
+*.bak
