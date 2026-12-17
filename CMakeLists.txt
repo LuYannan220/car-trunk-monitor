@@ -1,20 +1,21 @@
-#===============================================================================
-# @brief    cmake file
-# 新建：汽车后备箱储物环境监测 示例（AHT20 温湿度 + SSD1306 OLED + 按键开/闭箱 + 华为云上报）
-#===============================================================================
-# 修改说明：原来这里用了两条 set(... PARENT_SCOPE)，第二条只带新文件，
-# 会把第一条的结果覆盖掉（导致 car_trunk.c / aht20.c / ssd1306.c 不进编译）。
-# 现改为先在本目录凑齐列表，最后一次性传给上层。
-set(CAR_TRUNK_SOURCES
-    ${CMAKE_CURRENT_SOURCE_DIR}/aht20.c
-    ${CMAKE_CURRENT_SOURCE_DIR}/car_trunk.c
-    ${CMAKE_CURRENT_SOURCE_DIR}/ssd1306_fonts.c
-    ${CMAKE_CURRENT_SOURCE_DIR}/ssd1306.c
-    ${CMAKE_CURRENT_SOURCE_DIR}/wifi_connect.c
-    ${CMAKE_CURRENT_SOURCE_DIR}/cjson_demo.c
-    ${CMAKE_CURRENT_SOURCE_DIR}/car_trunk_cloud.c
-    ${CMAKE_CURRENT_SOURCE_DIR}/car_trunk_ap.c
+set(SOURCES_LIST
+    ${CMAKE_CURRENT_SOURCE_DIR}/wifi/wifi_connect.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/mqtt_demo.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/beep/pwm_demo.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/cjson/cjson_demo.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/environment/aht20_test.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/environment/aht20.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/environment/ssd1306_fonts.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/environment/ssd1306.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/car-trunk/car-trunk.c
+)
+set(HEADER_LIST
+    ${CMAKE_CURRENT_SOURCE_DIR}/wifi 
+    ${CMAKE_CURRENT_SOURCE_DIR}/cjson
+    ${CMAKE_CURRENT_SOURCE_DIR}/environment
+    ${CMAKE_CURRENT_SOURCE_DIR}/beep
+    ${CMAKE_CURRENT_SOURCE_DIR}/car-trunk
 )
 
-set(SOURCES "${SOURCES}" ${CAR_TRUNK_SOURCES} PARENT_SCOPE)
-set(PUBLIC_HEADER "${PUBLIC_HEADER}" "${CMAKE_CURRENT_SOURCE_DIR}" PARENT_SCOPE)
+set(SOURCES "${SOURCES}" ${SOURCES_LIST} PARENT_SCOPE)
+set(PUBLIC_HEADER "${PUBLIC_HEADER}" ${HEADER_LIST} PARENT_SCOPE)
