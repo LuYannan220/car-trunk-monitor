@@ -1,5 +1,5 @@
 # ===== 敏感配置：真实 WiFi 密码 / 华为云设备密钥，绝不上传 =====
-car_trunk_config.h
+mqtt_config.h
 
 # ===== 编译产物 =====
 build/
